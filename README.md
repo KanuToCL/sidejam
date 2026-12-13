@@ -1,4 +1,4 @@
-![Sidejam in Live mode with a bass loop loaded, Drums selected and a dark synthwave prompt](docs/live.png)
+![Sidejam v0.1.2 in Live mode with a webcam mic, a bass loop and Drums selected at 48 kHz](docs/live.png)
 
 # Sidejam
 
@@ -6,7 +6,7 @@
 
 Drop in a bass line. Ask for tight, dry drums. Pick up your guitar and change the rhythm halfway through. Sidejam listens to the loop and your playing together, generating accompaniment on your own NVIDIA GPU with Google's [Magenta RealTime 3](https://huggingface.co/google/magenta-realtime-3).
 
-**[Download Sidejam v0.1.1 for Windows x64](https://github.com/KanuToCL/sidejam/releases/download/v0.1.1/Sidejam-0.1.1-windows-x64.zip)** · [SHA-256](https://github.com/KanuToCL/sidejam/releases/download/v0.1.1/Sidejam-0.1.1-windows-x64.zip.sha256) · [Release notes](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.1)
+**[Download Sidejam v0.1.2 for Windows x64](https://github.com/KanuToCL/sidejam/releases/download/v0.1.2/Sidejam-0.1.2-windows-x64.zip)** · [SHA-256](https://github.com/KanuToCL/sidejam/releases/download/v0.1.2/Sidejam-0.1.2-windows-x64.zip.sha256) · [Release notes](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2)
 
 A standalone Windows instrument by [Sergio Peña Valjalo](https://www.linkedin.com/in/sergio-pena-a8108684/). No DAW, account or cloud inference required. The Windows ZIP includes the compiled engine and effects. Setup downloads the model separately.
 
@@ -34,9 +34,9 @@ The role pads steer a single generated part, not a stem separator. Combine **Bas
 
 ## Get started on Windows
 
-The [Windows ZIP](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.1) is built for **GeForce RTX 30, 40 and 50 series** GPUs. Tested on Windows 11 with an RTX 5070 (12 GB). See [requirements and verification](docs/WINDOWS.md) for CPU, driver, runtime and disk space details. No compiler or Python installation needed.
+The [Windows ZIP](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2) is built for **GeForce RTX 30, 40 and 50 series** GPUs. Tested on Windows 11 with an RTX 5070 (12 GB). See [requirements and verification](docs/WINDOWS.md) for CPU, driver, runtime and disk space details. No compiler or Python installation needed.
 
-1. Download **Sidejam-0.1.1-windows-x64.zip** from the release. Extract the whole folder somewhere writable. Avoid GitHub's automatic “Source code” downloads unless you're building from source.
+1. Download **Sidejam-0.1.2-windows-x64.zip** from the release. Extract the whole folder somewhere writable. Avoid GitHub's automatic “Source code” downloads unless you're building from source.
 2. Double-click **setup.cmd**. Review the [model terms](https://huggingface.co/google/magenta-realtime-3#terms-of-use) and press **Y** to install the private environment and the **3.59 GB** Q8 model.
 3. Double-click **start.cmd**. Plug in headphones, lower the volume and select your output in the footer. For a first listen without opening the mic, try **Takes → Demo → Render take → Listen**.
 
@@ -66,6 +66,8 @@ Once installed, local sessions work offline. To use your own compatible model in
 2. **Choose a feel.** Write your own prompt or search 64 presets. **Short** keeps the genre, **Detailed** adds arrangement and texture, and **Vary** stays in the same style. The dice explore 512 curated combinations. Undo brings back the previous idea.
 3. **Choose what to play against.** Select **Mic**, or drop a mono or stereo WAV onto the deck for **Mic + loop**. Trim loops to whole bars first. Start with **240 ms** on the buffer knob.
 4. **Hit Start live** and play when the display reads **Live**. Balance **Input**, **Loop** and **Jam** as you go. Press **Space** to stop. Stop before changing styles, roles, routing or weights.
+
+**Plugged in a new mic?** While idle, Sidejam checks for added and removed devices every two seconds. Open **Audio & engine** for a fresh scan or click **Refresh devices**. Your chosen microphone and output pair stay selected if still available. If one disappears, choose its replacement. A session in progress won't be rerouted.
 
 **Can't hear yourself?** The mic feeds the model, but software monitoring starts off. Use direct monitoring on your interface for the shortest path. To hear the processed mic through Sidejam instead, put on headphones and choose **FX → Mic return → Mic monitor**. Avoid doubling the direct monitor or feeding the output back into the input.
 
@@ -108,7 +110,7 @@ MRT3's 320 ms prediction offset is a training target, not a latency promise. The
 
 ## Troubleshooting and contributing
 
-- **No sound:** check the output pair, interface mixer and Windows sample rates. Stop and restart the app after reconnecting an interface.
+- **No sound:** check your output pair and interface mixer. If a webcam uses 48 kHz but your output uses 44.1 kHz, choose a matching output or set both devices to the same supported rate in Windows or the interface control panel. Stop playback and click **Refresh devices**.
 - **Engine won't start:** check [the build guide](docs/BUILD.md), the model badge and `engine.log`. Launch with `.\.venv\Scripts\python.exe instrument.py` for console diagnostics.
 - **Sharing a bug report:** include the app version, GPU, sample rate, model and steps to reproduce. Prompts are passed as process arguments; logs may contain paths or prompts. Redact personal details and keep private recordings out of issues.
 - **Testing a change:** after building, run `.\.venv\Scripts\python.exe -m unittest discover -s tests`. The tests don't require a microphone or model download.

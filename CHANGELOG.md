@@ -4,6 +4,14 @@ The [VERSION](VERSION) file supplies the version displayed by the desktop app.
 Releases use matching `vMAJOR.MINOR.PATCH` Git tags. While Sidejam is pre-1.0,
 minor releases may change setup or file formats; patch releases are for fixes.
 
+## [0.1.2](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2) · 2026-12-13
+
+- Discover connected or removed WASAPI devices while idle without restarting.
+  Opening **Audio & engine** rescans immediately; **Refresh devices** is also available.
+- Keep the selected endpoint and output pair through device renumbering.
+  A disconnected route requires a new selection instead of silent substitution.
+- Show device sample rates and explain mismatches before starting Live.
+
 ## [0.1.1](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.1) · 2026-12-13
 
 - Download a Windows x64 ZIP with the CUDA engine and effects already built.

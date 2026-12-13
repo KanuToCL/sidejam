@@ -91,7 +91,7 @@ kbd{font:510 11px var(--mono);border:1px solid #0a312b59;border-bottom-width:2px
 footer{border-top:1px solid var(--rule);background:#13151bf2;color:var(--muted);gap:13px}
 footer button{padding:8px 3px;font-size:13px;font-weight:470}
 footer button>svg{width:16px}
-footer span{max-width:225px}
+footer span{max-width:255px}
 .flow{color:#616775}
 .spacer{flex:1}
 .rate{padding-left:17px;border-left:1px solid var(--rim);font:440 12px var(--mono);color:var(--muted)}

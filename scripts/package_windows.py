@@ -11,7 +11,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "VERSION", "LICENSE", "NOTICE", "licenses", "ui", "pipe.patch",
-    "audio_io.py", "effects.py", "engine.py", "instrument.py", "live.py",
+    "audio_io.py", "audio_devices.py", "wasapi.py", "effects.py", "engine.py",
+    "instrument.py", "live.py",
     "models.py", "performance.py", "start.cmd", "Chords.wav", "Bass - 100 BPM.wav",
     "scripts/install-windows.cmd", "scripts/check-windows.py",
     "scripts/windows.lock", "scripts/prepare.py", "docs/START-HERE.txt",

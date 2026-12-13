@@ -121,6 +121,10 @@
         <span>https://www.linkedin.com/in/sergio-pena-a8108684/</span>
       </div>
       <div id="settings" hidden>
+        <div class="audioActions">
+          <span id="routeWarning" role="status"></span>
+          <button id="refreshAudio" class="mini" data-icon="reset"><span>Refresh devices</span></button>
+        </div>
         <label>Input · left channel<select id="ins"></select></label>
         <label>Output · stereo pair<select id="outs"></select></label>
         <label>Live processor<select id="gpu"><option value="local">Local CUDA</option></select></label>
@@ -146,6 +150,7 @@
 <script src="controls.js"></script>
 <script src="scope.js"></script>
 <script src="library.js"></script>
+<script src="audio-routes.js"></script>
 <script src="styles.js"></script>
 <script src="style-picker.js"></script>
 <script src="fx.js"></script>

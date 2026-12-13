@@ -9,6 +9,7 @@ import re
 import webview
 from webview.dom import DOMEventHandler
 from audio_io import ROOT, TAKES
+from audio_devices import DeviceMonitor
 from performance import Performance
 
 UI = ROOT / "ui"
@@ -45,18 +46,25 @@ def markup():
 
 class Bridge:
     def __init__(self):
-        self._session = Performance()
+        self._session = Performance(DeviceMonitor())
         self._window = None
 
     def setup(self):
         p = self._session
+        try:
+            routes = p.refresh_audio(True)
+        except Exception as exc:
+            # Keep the deck and retry button usable during a driver transition.
+            routes = dict(inputs={}, outputs={}, audioError=str(exc))
         return dict(
-            inputs={k: v[1] for k, v in p.inputs.items()},
-            outputs={k: v.rate for k, v in p.outputs.items()},
+            **routes,
             sshEnabled=bool(p.ssh_host),
             library=p.catalog(),
             takes=list(p.takes),
         )
+
+    def refresh_audio(self, force=False):
+        return self._session.refresh_audio(force)
 
     def rescan(self):
         return self._session.catalog()
@@ -132,10 +140,13 @@ def create(hidden=False):
     )
     api._window = win
     win.events.loaded += api._bind
-    win.events.closed += api._session.close
+    win.events.closed += api.stop
     return win, api
 
 
 if __name__ == "__main__":
-    create()
-    webview.start(gui="edgechromium")
+    _, bridge = create()
+    try:
+        webview.start(gui="edgechromium")
+    finally:
+        bridge._session.close()

@@ -18,6 +18,7 @@ function panel(id){
   for(const key of Object.keys(titles))$('#'+key).hidden=key!==id;
   $('#overlay').hidden=false;
   $('#dismiss').focus();
+  if(id==='settings')audioRoutes.refresh(true);
 }
 $('#dismiss').onclick=hidePanel;
 $('#overlay').onclick=e=>{if(e.target===$('#overlay'))hidePanel()};
@@ -102,6 +103,7 @@ function routeLabels(){
   const remote=$('#gpu').value==='ssh';
   $('#processor span').textContent=!takes&&remote?'Remote SSH':'Local CUDA';
   $('#rate').textContent=(routing.outputs?.[output]/1000||'—')+' kHz';
+  $('#routeWarning').textContent=takes?'':audioRoutes.mismatch();
   $('#routeHint').textContent=remote?
     'Live sends mic audio, loop audio and the style prompt to your configured SSH host. The same model must already be on the host.':
     'Use headphones at low volume. Match input and output sample rates. Enable Mic monitor in FX only if needed.';

@@ -38,9 +38,11 @@ ROLES = (
 
 
 class Performance:
-    def __init__(self):
-        self.inputs = devices("input")
-        self.outputs = output_routes()
+    def __init__(self, monitor=None):
+        self._monitor = monitor
+        self._closed = False
+        self.inputs = devices("input") if monitor is None else {}
+        self.outputs = output_routes() if monitor is None else {}
         self.takes = saved_takes(TAKES)
         self.ssh_host = os.environ.get("MRT3_SSH_HOST", "").strip()
         self.lock = Lock()
@@ -55,6 +57,21 @@ class Performance:
         self.error = ""
         self.started = None
         self.worker = None
+
+    def refresh_audio(self, force=False):
+        with self.lock:
+            if self.busy or self._closed or self._monitor is None:
+                return None
+            try:
+                routes = self._monitor.refresh(force)
+            except Exception:
+                # The driver may already have assigned these indices elsewhere.
+                self.inputs, self.outputs = {}, {}
+                raise
+            if routes is None:
+                return None
+            self.inputs, self.outputs = routes.inputs, routes.outputs
+            return routes.snapshot()
 
     def catalog(self, extra=None):
         with self.lock:
@@ -96,6 +113,8 @@ class Performance:
 
     def start(self, spec):
         with self.lock:
+            if self._closed:
+                raise ValueError("The audio session is closed.")
             if self.busy:
                 raise ValueError("Stop the current session first.")
             mode = spec["mode"]
@@ -125,9 +144,15 @@ class Performance:
             self.worker.start()
 
     def close(self):
-        self.stop.set()
+        with self.lock:
+            if self._closed:
+                return
+            self._closed = True
+            self.stop.set()
         if self.worker:
-            self.worker.join(timeout=3)
+            self.worker.join()
+        if self._monitor is not None:
+            self._monitor.close()
 
     def _active(self, name):
         self.status = name

@@ -80,6 +80,11 @@ async function toggleTransport(listen=false){
     $('#state').textContent='Stopping';
     await api.stop().catch(fail);return;
   }
+  const scan=audioRoutes.refresh();
+  if(scan){
+    await scan;
+    if(busy||!$('#overlay').hidden)return;
+  }
   listen=listen||(takes&&!$('#rack').hidden);
   if(listen&&!$('#history').value){notify('Render a take first.');return}
   if(!listen&&!selected){panel('models');return}
@@ -87,14 +92,9 @@ async function toggleTransport(listen=false){
   sessionMode=listen?'listen':takes?takeSource:loop?'loop':'live';
   if(sessionMode==='wav'&&!wav){browse('wav');return}
   $('#toast').hidden=true;
+  const issue=audioRoutes.check(sessionMode);
+  if(issue){panel('settings');fail(issue);return}
   const spec=settings(sessionMode);
-  const needsInput=!takes||sessionMode==='mic', needsOutput=!takes||listen;
-  if ((needsInput&&!spec.input)||(needsOutput&&!spec.output)){
-    panel('settings');fail('Connect the required WASAPI devices and restart.');return;
-  }
-  if (!takes && routing.inputs[spec.input]!==routing.outputs[spec.output]){
-    panel('settings');fail('Match the input and output sample rates.');return;
-  }
   lockDeck(true);
   $('#state').textContent='Starting';
   $('#timer').innerHTML='00:00<span>.0</span>';
@@ -141,9 +141,7 @@ document.addEventListener('keydown',e=>{
 async function boot(){
   api=window.pywebview.api;
   try{
-    routing=await api.setup();
-    options($('#ins'),Object.keys(routing.inputs));
-    options($('#outs'),Object.keys(routing.outputs));
+    audioRoutes.start(await api.setup());
     if(routing.sshEnabled)$('#gpu').add(new Option('Remote SSH','ssh'));
     catalog(routing.library);
     refreshHistory(routing.takes);
