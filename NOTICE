@@ -13,6 +13,15 @@ modifies the Magenta RealTime 3 session implementation to provide an opt-in
 binary stream over standard input and output, with a readiness handshake.
 The build script fetches and patches this pinned source locally.
 
+The separate Windows download bundles the patched engine and Sidejam DSP.
+For the engine's third-party components see licenses/native/README.md.
+NVIDIA components incorporated into the compiled application remain subject
+to the NVIDIA CUDA Toolkit terms, not Sidejam's Apache license:
+https://docs.nvidia.com/cuda/archive/13.1.1/eula/index.html
+Use the included runtime components only as part of this application.
+NVIDIA libraries, uv, Python and application dependencies are fetched at
+setup, not bundled in the ZIP. Their own terms apply.
+
 Magenta RealTime 3 — Copyright 2026 Google LLC
 https://huggingface.co/google/magenta-realtime-3
 Model weights: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/

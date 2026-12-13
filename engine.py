@@ -6,6 +6,7 @@ import re
 import shlex
 import shutil
 import subprocess as sp
+import sys
 from contextlib import contextmanager
 from pathlib import Path
 from threading import Thread
@@ -15,6 +16,7 @@ from audio_io import ROOT, save, read, mix
 
 BIN = ROOT / "engine"
 DEFAULT_MODEL = BIN / "mrt3.gguf"
+CUDA_RUNTIME = Path(sys.prefix) / "Lib/site-packages/nvidia/cu13/bin/x86_64"
 LOG = ROOT / "engine.log"
 FRAME = 1920
 
@@ -53,17 +55,24 @@ def command(style, role, seed, model_path: Path = DEFAULT_MODEL):
     ]
 
 
-@contextmanager
-def process(args, live=False):
+def engine_environment(live=False):
+    """Make the ZIP's private GPU runtime visible only to the engine child."""
     env = os.environ.copy()
+    if CUDA_RUNTIME.is_dir():
+        env["PATH"] = str(CUDA_RUNTIME) + os.pathsep + env.get("PATH", "")
     env.pop("LOCAL_MRT3_PIPE", None)
     if live:
         env["LOCAL_MRT3_PIPE"] = "1"
+    return env
+
+
+@contextmanager
+def process(args, live=False):
     with LOG.open("wb") as log:
         proc = sp.Popen(
             args,
             cwd=BIN if BIN.is_dir() else ROOT,
-            env=env,
+            env=engine_environment(live),
             creationflags=sp.CREATE_NO_WINDOW,
             stdin=sp.PIPE if live else sp.DEVNULL,
             stdout=sp.PIPE if live else log,

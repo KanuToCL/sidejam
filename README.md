@@ -4,11 +4,13 @@
 
 **You play the riff. Sidejam plays along.**
 
-Plug in your guitar, sing into a mic, or drop in a bass line. Pick the part that's missing and describe the sound you want. Sidejam listens to what you play and generates accompaniment on your own NVIDIA GPU, using Google's [Magenta RealTime 3](https://huggingface.co/google/magenta-realtime-3).
+Drop in a bass line. Ask for tight, dry drums. Pick up your guitar and change the rhythm halfway through. Sidejam listens to the loop and your playing together, generating accompaniment on your own NVIDIA GPU with Google's [Magenta RealTime 3](https://huggingface.co/google/magenta-realtime-3).
 
-A standalone Windows instrument by [Sergio Peña Valjalo](https://www.linkedin.com/in/sergio-pena-a8108684/). No DAW, account or cloud inference required. **v0.1.0** is a source release, not a VST plug-in or a prebuilt installer.
+**[Download Sidejam v0.1.1 for Windows x64](https://github.com/KanuToCL/sidejam/releases/download/v0.1.1/Sidejam-0.1.1-windows-x64.zip)** · [SHA-256](https://github.com/KanuToCL/sidejam/releases/download/v0.1.1/Sidejam-0.1.1-windows-x64.zip.sha256) · [Release notes](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.1)
 
-[Get started](#get-started-on-windows) · [Play live](#play-live) · [Shape the sound](#shape-the-sound) · [Run on a DGX Spark](docs/REMOTE.md) · [Release notes](CHANGELOG.md)
+A standalone Windows instrument by [Sergio Peña Valjalo](https://www.linkedin.com/in/sergio-pena-a8108684/). No DAW, account or cloud inference required. The Windows ZIP includes the compiled engine and effects. Setup downloads the model separately.
+
+[Get started](#get-started-on-windows) · [Play live](#play-live) · [Shape the sound](#shape-the-sound) · [Run on a DGX Spark](docs/REMOTE.md) · [Build from source](#build-from-source)
 
 ## Hear what it adds
 
@@ -32,7 +34,17 @@ The role pads steer a single generated part, not a stem separator. Combine **Bas
 
 ## Get started on Windows
 
-You'll need **Windows x64**, an NVIDIA GPU with a working driver, a matching **CUDA Toolkit**, Python **3.11 x64**, the Edge WebView2 Runtime, Git, CMake, Ninja and Visual Studio 2022 Build Tools with **Desktop development with C++**. See the [build guide](docs/BUILD.md) for the tested versions and compiler setup. The reference machine uses Windows 11 and an RTX 5070 with 12 GB VRAM; that's a test configuration, not a minimum spec.
+The [Windows ZIP](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.1) is built for **GeForce RTX 30, 40 and 50 series** GPUs. Tested on Windows 11 with an RTX 5070 (12 GB). See [requirements and verification](docs/WINDOWS.md) for CPU, driver, runtime and disk space details. No compiler or Python installation needed.
+
+1. Download **Sidejam-0.1.1-windows-x64.zip** from the release. Extract the whole folder somewhere writable. Avoid GitHub's automatic “Source code” downloads unless you're building from source.
+2. Double-click **setup.cmd**. Review the [model terms](https://huggingface.co/google/magenta-realtime-3#terms-of-use) and press **Y** to install the private environment and the **3.59 GB** Q8 model.
+3. Double-click **start.cmd**. Plug in headphones, lower the volume and select your output in the footer. For a first listen without opening the mic, try **Takes → Demo → Render take → Listen**.
+
+Once installed, local sessions work offline. For FP16, your own GGUF or upgrading an existing copy, see the [Windows guide](docs/WINDOWS.md).
+
+### Build from source
+
+Prefer to compile for your own GPU? You'll need Python 3.11 x64, the NVIDIA CUDA Toolkit, Edge WebView2, Git, CMake, Ninja and Visual Studio 2022 Build Tools with **Desktop development with C++**. See the [build guide](docs/BUILD.md) for the tested versions and compiler setup.
 
 1. Review the [model terms](https://huggingface.co/google/magenta-realtime-3#terms-of-use). Open PowerShell in a short, writable path.
 2. Clone and build the app:
@@ -56,6 +68,8 @@ Once installed, local sessions work offline. To use your own compatible model in
 4. **Hit Start live** and play when the display reads **Live**. Balance **Input**, **Loop** and **Jam** as you go. Press **Space** to stop. Stop before changing styles, roles, routing or weights.
 
 **Can't hear yourself?** The mic feeds the model, but software monitoring starts off. Use direct monitoring on your interface for the shortest path. To hear the processed mic through Sidejam instead, put on headphones and choose **FX → Mic return → Mic monitor**. Avoid doubling the direct monitor or feeding the output back into the input.
+
+**Why are the lines moving before I play?** The ribbon drifts gently when idle. It doesn't open the microphone. Watch the **Input** and **Jam** meters for actual levels. Windows' reduced-motion setting turns off the idle animation.
 
 ## Shape the sound
 

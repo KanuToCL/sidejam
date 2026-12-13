@@ -1,0 +1,46 @@
+SIDEJAM  /  WINDOWS x64
+Play a riff. Hear the band join in.
+
+1. Extract the entire ZIP into a short, writable folder on an NTFS drive.
+   Keep all the files together. Do not run setup from inside the ZIP.
+
+2. Double-click setup.cmd. Review the model terms, then press Y to install.
+   Leave the console open until you see "Sidejam is ready."
+   Allow about 8 GB of free space for the default Q8 setup.
+
+3. Double-click start.cmd. Plug in headphones, lower the volume and select
+   your output in the footer. For a first listen without a microphone:
+
+       Takes  >  Demo  >  Render take  >  Listen
+
+   Try Part only to hear just the generated accompaniment.
+
+4. For a live jam, select a WASAPI input and output at the same sample rate.
+   Start with 48 kHz and a 240 ms buffer. Load Bass - 100 BPM.wav, leave
+   only Drums selected and press Start live. Play when you see Live.
+   The mic is sent to the model. To hear it through the app, use headphones
+   and enable FX > Mic return > Mic monitor. Avoid doubling direct monitoring.
+
+REQUIREMENTS
+Windows x64, AVX2-class CPU with FMA, F16C and BMI2, compatible NVIDIA GPU
+and a current CUDA 13.1-capable driver. Tested on Windows 11 / RTX 5070.
+The ZIP is built for GeForce RTX 30, 40 and 50 series; other machines may
+need a source build. You need sufficient GPU memory for the chosen model.
+
+If a component is missing, use the official runtime installers:
+Microsoft Visual C++ x64: https://aka.ms/vc14/vc_redist.x64.exe
+Edge WebView2 Runtime:    https://developer.microsoft.com/microsoft-edge/webview2/
+
+WHAT GETS INSTALLED
+Setup downloads uv, Python, dependencies including NVIDIA libraries, and
+the default Q8 model (3.59 GB). They stay inside this directory. No compiler,
+global Python installation or separate CUDA Toolkit is required.
+Model terms: https://huggingface.co/google/magenta-realtime-3#terms-of-use
+Native licenses: licenses/native/README.md and NOTICE.
+
+Install in the final location. If you move an installed copy, extract a
+fresh one and rerun setup there. Keep your Takes, Models and engine/mrt3.gguf
+before upgrading or removing a copy. Setup will verify an existing Q8 file.
+
+More help: https://github.com/KanuToCL/sidejam/blob/main/docs/WINDOWS.md
+By Sergio Peña Valjalo  /  https://github.com/KanuToCL/sidejam

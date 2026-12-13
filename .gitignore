@@ -25,6 +25,8 @@
 
 # Local Python, editors and private configuration
 .venv/
+.runtime/
+Sidejam-*-windows-x64.zip*
 __pycache__/
 *.py[cod]
 .ruff_cache/
