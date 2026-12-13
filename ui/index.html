@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="metronome.css">
 </head>
 <body>
 <main id="deck">
@@ -101,6 +102,64 @@
     <div class="group onlyLive" id="source"><button id="mic" data-icon="mic" class="selected">Mic</button><button id="loop" data-icon="repeat">Mic + loop</button></div>
     <button id="wav" data-icon="folder"><span>Load loop</span></button>
     <span id="sourceNote" class="onlyTakes"></span>
+    <div id="metronome" role="group" aria-label="Playback metronome">
+      <button id="clickToggle" data-icon="metronome" aria-label="Metronome" aria-pressed="false" title="Toggle metronome (M)"><i></i></button>
+      <button id="clickMenu" aria-controls="clickPanel" aria-expanded="false" title="Metronome settings · Scroll to adjust tempo">
+        <span><strong id="clickBpm">120</strong><small>BPM</small></span><i data-icon="down"></i>
+      </button>
+      <button id="quickTap" title="Tap tempo (T)">Tap</button>
+      <label id="clickVolume" title="Metronome level · Double-click to reset">
+        <span>Click <output id="clickDb" for="clickGain">−18 dB</output></span>
+        <input id="clickGain" type="range" min="-60" max="0" value="-18" aria-label="Metronome level in decibels">
+      </label>
+      <section id="clickPanel" role="dialog" aria-label="Metronome settings" hidden>
+        <div class="clickHeading">
+          <strong>Metronome</strong>
+          <button id="clickPower" aria-pressed="false">Off</button>
+          <div class="spacer"></div>
+          <button id="clickClose" data-icon="x" aria-label="Close metronome"></button>
+        </div>
+        <div id="beatStrip" aria-hidden="true"></div>
+        <div class="clickTempo">
+          <button class="mini" id="clickMinus" aria-label="Reduce BPM">−</button>
+          <label><input id="tempo" type="number" min="30" max="300" step="0.1" value="120" aria-label="Tempo in beats per minute"> BPM</label>
+          <button class="mini" id="clickPlus" aria-label="Increase BPM">+</button>
+          <button class="mini" id="clickTap" title="Tap a steady pulse or press T">Tap tempo</button>
+        </div>
+        <div class="clickGrid">
+          <div><span>Time signature</span>
+            <div class="clickMeter">
+              <select id="beats" aria-label="Beats per bar"></select><span>/</span>
+              <select id="beatUnit" aria-label="Beat unit"></select>
+            </div>
+          </div>
+          <label>Subdivision
+            <select id="division">
+              <option value="1">Beat only</option><option value="2">Two per beat</option>
+              <option value="3">Triplets</option><option value="4">Four per beat</option>
+            </select>
+          </label>
+          <label>Sound
+            <select id="clickTone">
+              <option value="wood">Woodblock</option><option value="click">Click</option><option value="beep">Beep</option>
+            </select>
+          </label>
+          <label>Downbeat
+            <button id="clickAccent" aria-pressed="true">Accent on</button>
+          </label>
+        </div>
+        <label class="clickFader">
+          Click level
+          <input id="panelGain" type="range" min="-60" max="0" value="-18" aria-label="Click level in decibels">
+          <output for="panelGain" id="panelDb">−18 dB</output>
+        </label>
+        <div class="clickActions">
+          <button class="mini" id="clickSync" data-icon="reset" disabled>Beat 1 now</button>
+          <button id="clickReset">Reset settings</button>
+        </div>
+        <p>Playback only · Live, loops and Listen. Never sent to the model or saved in a take.</p>
+      </section>
+    </div>
     <button id="go" data-icon="play"><span>Start live</span><kbd>Space</kbd></button>
   </div>
   <footer>
@@ -154,6 +213,7 @@
 <script src="styles.js"></script>
 <script src="style-picker.js"></script>
 <script src="fx.js"></script>
+<script src="metronome.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-![Sidejam v0.1.2 in Live mode with a webcam mic, a bass loop and Drums selected at 48 kHz](docs/live.png)
+![Sidejam v0.2.0 in Live mode with a webcam mic, a bass loop and Drums selected at 48 kHz](docs/live.png)
 
 # Sidejam
 
@@ -6,11 +6,11 @@
 
 Drop in a bass line. Ask for tight, dry drums. Pick up your guitar and change the rhythm halfway through. Sidejam listens to the loop and your playing together, generating accompaniment on your own NVIDIA GPU with Google's [Magenta RealTime 3](https://huggingface.co/google/magenta-realtime-3).
 
-**[Download Sidejam v0.1.2 for Windows x64](https://github.com/KanuToCL/sidejam/releases/download/v0.1.2/Sidejam-0.1.2-windows-x64.zip)** · [SHA-256](https://github.com/KanuToCL/sidejam/releases/download/v0.1.2/Sidejam-0.1.2-windows-x64.zip.sha256) · [Release notes](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2)
+**[Download Sidejam v0.2.0 for Windows x64](https://github.com/KanuToCL/sidejam/releases/download/v0.2.0/Sidejam-0.2.0-windows-x64.zip)** · [SHA-256](https://github.com/KanuToCL/sidejam/releases/download/v0.2.0/Sidejam-0.2.0-windows-x64.zip.sha256) · [Release notes](https://github.com/KanuToCL/sidejam/releases/tag/v0.2.0)
 
 A standalone Windows instrument by [Sergio Peña Valjalo](https://www.linkedin.com/in/sergio-pena-a8108684/). No DAW, account or cloud inference required. The Windows ZIP includes the compiled engine and effects. Setup downloads the model separately.
 
-[Get started](#get-started-on-windows) · [Play live](#play-live) · [Shape the sound](#shape-the-sound) · [Run on a DGX Spark](docs/REMOTE.md) · [Build from source](#build-from-source)
+[Get started](#get-started-on-windows) · [Play live](#play-live) · [Metronome](#keep-the-beat) · [Shape the sound](#shape-the-sound) · [Run on a DGX Spark](docs/REMOTE.md) · [Build from source](#build-from-source)
 
 ## Hear what it adds
 
@@ -34,9 +34,9 @@ The role pads steer a single generated part, not a stem separator. Combine **Bas
 
 ## Get started on Windows
 
-The [Windows ZIP](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2) is built for **GeForce RTX 30, 40 and 50 series** GPUs. Tested on Windows 11 with an RTX 5070 (12 GB). See [requirements and verification](docs/WINDOWS.md) for CPU, driver, runtime and disk space details. No compiler or Python installation needed.
+The [Windows ZIP](https://github.com/KanuToCL/sidejam/releases/tag/v0.2.0) is built for **GeForce RTX 30, 40 and 50 series** GPUs. Tested on Windows 11 with an RTX 5070 (12 GB). See [requirements and verification](docs/WINDOWS.md) for CPU, driver, runtime and disk space details. No compiler or Python installation needed.
 
-1. Download **Sidejam-0.1.2-windows-x64.zip** from the release. Extract the whole folder somewhere writable. Avoid GitHub's automatic “Source code” downloads unless you're building from source.
+1. Download **Sidejam-0.2.0-windows-x64.zip** from the release. Extract the whole folder somewhere writable. Avoid GitHub's automatic “Source code” downloads unless you're building from source.
 2. Double-click **setup.cmd**. Review the [model terms](https://huggingface.co/google/magenta-realtime-3#terms-of-use) and press **Y** to install the private environment and the **3.59 GB** Q8 model.
 3. Double-click **start.cmd**. Plug in headphones, lower the volume and select your output in the footer. For a first listen without opening the mic, try **Takes → Demo → Render take → Listen**.
 
@@ -72,6 +72,19 @@ Once installed, local sessions work offline. To use your own compatible model in
 **Can't hear yourself?** The mic feeds the model, but software monitoring starts off. Use direct monitoring on your interface for the shortest path. To hear the processed mic through Sidejam instead, put on headphones and choose **FX → Mic return → Mic monitor**. Avoid doubling the direct monitor or feeding the output back into the input.
 
 **Why are the lines moving before I play?** The ribbon drifts gently when idle. It doesn't open the microphone. Watch the **Input** and **Jam** meters for actual levels. Windows' reduced-motion setting turns off the idle animation.
+
+## Keep the beat
+
+![Sidejam playback metronome at 100 BPM with an accented 4/4 woodblock click and a separate level fader](docs/metronome.png)
+
+The band can adapt while your click stays steady. Try the included **Bass - 100 BPM.wav** loop: set the tempo to **100**, turn on the metronome next to **Start live**, and start playing. The first click lands on the first audio block.
+
+- **M** toggles the click. **T** or **Tap** sets the tempo from your taps. Click the **BPM** display to type a tempo from 30 to 300 BPM, or scroll over it. Hold Shift while scrolling for 0.1 BPM adjustments.
+- **Click level** is independent of Input, Loop and Jam. It starts at −18 dB. Pull the fader all the way left for a silent visual pulse, or double-click to return to −18 dB.
+- Pick 1–12 beats per bar, a beat unit, one to four clicks per beat, downbeat accent and a woodblock, click or beep sound. BPM counts the selected beat unit: 6/8 at 120 BPM plays six eighth-note beats per bar, two beats per second.
+- **Beat 1 now** starts a fresh bar on the next playback block. It doesn't rewind your loop, stretch a WAV or force the model to follow the tempo.
+
+The metronome starts off. It runs on the Windows output clock in **Live**, **Mic + loop** and **Takes → Listen**, even when a model frame runs late. It mixes in after effects, so no click reaches the model digitally, appears in the meters or gets printed to a saved take. Use headphones to prevent acoustic bleed into your mic.
 
 ## Shape the sound
 

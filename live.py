@@ -43,6 +43,7 @@ def jam(
     loop=None,
     mix=None,
     post=None,
+    metronome=None,
 ):
     mix = mix or LiveMix()
     src, rate = source
@@ -52,6 +53,8 @@ def jam(
         speakers.index, speakers.channels, "float32", samplerate=rate
     )
     stereo = np.empty((rate // 25, 2), dtype="float32")
+    if metronome is not None:
+        metronome.prepare(rate)
     incoming = Queue(3)
     pending = Queue(delay)
     ready = {}
@@ -94,6 +97,10 @@ def jam(
         np.clip(mic, -1, 1, out=mic)
         mix.peaks = (float(np.max(np.abs(mic))), jam_peak)
         mix.misses = misses
+        # Clock the click from output samples, even if a model frame is late.
+        # It never touches the mic, model send, meters, loop or FX histories.
+        if metronome is not None:
+            metronome.process(stereo)
         speakers.write(outdata, stereo)
         try:
             incoming.put_nowait((tick, mic))

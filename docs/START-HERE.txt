@@ -21,6 +21,13 @@ Play a riff. Hear the band join in.
    The mic is sent to the model. To hear it through the app, use headphones
    and enable FX > Mic return > Mic monitor. Avoid doubling direct monitoring.
 
+KEEP TIME
+Press M to toggle the playback metronome. For the included bass loop set
+100 BPM before pressing Start live. Press T to tap the tempo or click the
+BPM display for meter, subdivisions, accent, sound and Beat 1 now.
+The Click fader sets its own level. It starts at -18 dB. The metronome
+is for Live and Listen only; it is not saved or sent to the model.
+
 REQUIREMENTS
 Windows x64, AVX2-class CPU with FMA, F16C and BMI2, compatible NVIDIA GPU
 and a current CUDA 13.1-capable driver. Tested on Windows 11 / RTX 5070.

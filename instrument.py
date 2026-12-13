@@ -118,6 +118,9 @@ class Bridge:
     def effects(self, spec):
         self._session.fx.update(spec)
 
+    def click_track(self, spec, restart=False):
+        self._session.adjust_click(spec, restart)
+
     def poll(self):
         return self._session.snapshot()
 

@@ -4,6 +4,15 @@ The [VERSION](VERSION) file supplies the version displayed by the desktop app.
 Releases use matching `vMAJOR.MINOR.PATCH` Git tags. While Sidejam is pre-1.0,
 minor releases may change setup or file formats; patch releases are for fixes.
 
+## [0.2.0](https://github.com/KanuToCL/sidejam/releases/tag/v0.2.0) · 2026-12-13
+
+- Add a playback-only metronome to Live, Mic + loop and Takes playback,
+  with its own level fader and a beat indicator. Default off.
+- Adjust tempo, tap tempo, choose a meter, subdivision, accent and sound,
+  or restart on beat 1 without stopping playback. M toggles; T taps.
+- Keep time from output samples, independent of model generation and FX.
+  Microphone and loop sends and saved WAVs remain unchanged.
+
 ## [0.1.2](https://github.com/KanuToCL/sidejam/releases/tag/v0.1.2) · 2026-12-13
 
 - Discover connected or removed WASAPI devices while idle without restarting.

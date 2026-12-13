@@ -2,7 +2,7 @@
 
 [Download the Windows build](https://github.com/KanuToCL/sidejam/releases/latest) · [First jam](START-HERE.txt) · [Build from source](BUILD.md)
 
-Choose **Sidejam-0.1.2-windows-x64.zip** under Assets, not GitHub's automatic
+Choose **Sidejam-0.2.0-windows-x64.zip** under Assets, not GitHub's automatic
 “Source code” downloads. It includes the native engine, effects, UI and two
 practice loops. It's an unsigned ZIP, not a system installer. Only use the
 release from this repository. No administrator privileges are needed for
@@ -29,8 +29,8 @@ Download the matching `.zip.sha256` file from the same release. In PowerShell,
 from your Downloads folder, compare the two digests before extracting:
 
 ```powershell
-Get-FileHash .\Sidejam-0.1.2-windows-x64.zip -Algorithm SHA256 | Format-List
-Get-Content .\Sidejam-0.1.2-windows-x64.zip.sha256
+Get-FileHash .\Sidejam-0.2.0-windows-x64.zip -Algorithm SHA256 | Format-List
+Get-Content .\Sidejam-0.2.0-windows-x64.zip.sha256
 ```
 
 If they differ, do not run the archive. Extract the entire ZIP into its final

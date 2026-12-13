@@ -1,5 +1,6 @@
 'use strict';
 const paths = {
+  metronome:'M3 21 9 3h6l6 18H3z M6 16h12 M11 16l8-13m-5.8 5.2 4.2 2.5',
   fx:'M4 3v9m0 4v5m8-18v4m0 4v10m8-18v11m0 4v3M1 12h6v4H1z M9 7h6v4H9z M17 14h6v4h-6z',
   phones:'M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H4q-1 0-1-2z M21 13h-4v8h3q1 0 1-2z',
   back:'M4 12h16M10 6l-6 6 6 6',

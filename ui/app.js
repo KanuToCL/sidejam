@@ -61,7 +61,8 @@ all('#roles button').forEach(b=>b.onclick=()=>{
 function lockDeck(on){
   busy=on;
   $('#deck').classList.toggle('busy',on);
-  all('#deck button:not(#go,#preview,#reset,#fxTab,#rack button),input,textarea,select').forEach(n=>n.disabled=on);
+  all('#deck :is(button,input,textarea,select):not(#go,#preview,#reset,#fxTab,#rack button,#metronome *)').forEach(n=>n.disabled=on);
+  if(!on)clickTrack.disconnect();
   $(takes?'#takesTab':'#liveTab').disabled=false;
   controls[3].box.setAttribute('aria-disabled',String(on));
   showMode();
@@ -71,7 +72,8 @@ function settings(mode){
     mode,model:selected,style:$('#style').value.trim(),
     role:all('#roles .selected').map(b=>b.dataset.role).join('+')||'masked',
     input:$('#ins').value,output:$('#outs').value,remote:!takes&&$('#gpu').value==='ssh',
-    seconds:+$('#seconds').value,levels:levels(),take:$('#history').value,part:partOnly,fx:fx.spec()
+    seconds:+$('#seconds').value,levels:levels(),take:$('#history').value,part:partOnly,fx:fx.spec(),
+    metronome:clickTrack.spec()
   };
 }
 async function toggleTransport(listen=false){
@@ -100,6 +102,7 @@ async function toggleTransport(listen=false){
   $('#timer').innerHTML='00:00<span>.0</span>';
   try{
     await api.start(spec);
+    clickTrack.connect(sessionMode,spec.metronome);
     await poll();
   }catch(e){lockDeck(false);$('#state').textContent='Stopped';fail(e)}
 }
@@ -110,6 +113,7 @@ function formatTime(seconds){
 async function poll(){
   try {
     const s=await api.poll();
+    clickTrack.indicate(s);
     const timing=s.status==='Live'?'  ·  '+s.ms+' ms/frame  ·  '+s.misses+' missed':'';
     $('#state').textContent=s.status+timing;
     if(s.busy)$('#timer').innerHTML=formatTime(s.time);
@@ -132,6 +136,7 @@ $('#knobs').addEventListener('input',()=>{
 $('#go').onclick=()=>toggleTransport();
 $('#preview').onclick=()=>toggleTransport(true);
 document.addEventListener('keydown',e=>{
+  if(clickTrack.shortcut(e))return;
   if(e.target.id==='creator'&&e.code==='Space')return;
   if(e.key==='Escape'&&!$('#overlay').hidden){hidePanel();return}
   if(e.key==='Escape'&&!$('#rack').hidden){fx.open(false);return}

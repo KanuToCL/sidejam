@@ -24,6 +24,7 @@ from engine import check_engine, render
 from effects import DSP, PlaybackFX
 from live import jam, LiveMix
 from models import inspect_model, scan_models
+from metronome import Metronome
 
 ROLES = (
     "bass",
@@ -52,6 +53,7 @@ class Performance:
         self.wav = None
         self.mix = LiveMix()
         self.fx = PlaybackFX()
+        self.metronome = Metronome()
         self.busy = False
         self.status = "Ready"
         self.error = ""
@@ -109,7 +111,16 @@ class Performance:
                 peaks=self.mix.peaks if self.busy else (0, 0),
                 misses=self.mix.misses,
                 ms=round(self.mix.frame_ms, 1),
+                beat=self.metronome.beat if self.busy else 0,
+                pulse=self.metronome.pulse,
             )
+
+    def adjust_click(self, spec, restart=False):
+        with self.lock:
+            if self.busy and not self._closed:
+                self.metronome.update(spec)
+                if restart:
+                    self.metronome.reset()
 
     def start(self, spec):
         with self.lock:
@@ -130,6 +141,9 @@ class Performance:
                 raise ValueError("Missing dsp/jamfx.dll. Build the playback FX first.")
             self.mix = LiveMix()
             self.fx = PlaybackFX()
+            self.metronome = Metronome()
+            if spec.get("metronome"):
+                self.metronome.update(spec["metronome"])
             if spec.get("fx"):
                 self.fx.update(spec["fx"])
             self.mix.update(spec["levels"][:3])
@@ -208,6 +222,7 @@ class Performance:
                     read(wav) if mode == "loop" else None,
                     self.mix,
                     self.fx,
+                    metronome=self.metronome,
                 )
             return
         seconds = int(spec["seconds"])
@@ -248,6 +263,7 @@ class Performance:
             audio = np.repeat(audio[:, None], 2, axis=1)
         block = target.rate // 25
         buffer = np.empty((block, target.channels), "f")
+        self.metronome.prepare(target.rate)
         with (
             self.fx.open(target.rate),
             sd.OutputStream(
@@ -265,6 +281,7 @@ class Performance:
                     audio[pos : pos + block] * 0.55, dtype="float32"
                 )
                 self.fx.process(x)
+                self.metronome.process(x)
                 target.write(buffer[: len(x)], x)
                 output.write(buffer[: len(x)])
             if not self.stop.is_set():
