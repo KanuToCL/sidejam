@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidejam v{{version}} • MRT3</title>
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="deck">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 46 36" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" d="M3 19 9 10 13.5 26.5 22 4 25.5 32 34.3 9 38 25 43 17"/></svg>
+      <div>
+        <div class="wordmark pywebview-drag-region">Sidejam <small>v{{version}}</small></div>
+        <button id="creator" data-open="profile" aria-label="Show Sergio Peña Valjalo’s LinkedIn QR code" title="LinkedIn · Scan QR code">
+          by Sergio Peña Valjalo
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path fill-rule="evenodd" d="M0 0h7v7H0zM2 2v3h3V2zM9 0h7v7H9zM11 2v3h3V2zM0 9h7v7H0zM2 11v3h3v-3z"/>
+            <path d="M9 9h3v3H9zm5 0h2v5h-2zm-5 5h3v2H9zm3-2h2v2h-2zm2 2h2v2h-2z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav><button id="liveTab" class="selected" data-icon="live">Live</button><button id="takesTab" data-icon="tracks">Takes</button><button id="fxTab" data-icon="fx">FX</button></nav>
+    <div class="tools">
+      <button id="modelBtn" class="raised" title="Choose model or drop a GGUF" data-icon="layers"><span id="modelName">Add model</span><em id="precision">—</em><i data-icon="down"></i></button>
+      <button class="gear" title="Settings" aria-label="Settings" data-icon="gear" data-open="settings"></button>
+    </div>
+  </header>
+  <div id="monitor">
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="screenTop">
+      <div class="status"><b></b><span id="state">Ready</span></div>
+      <span class="time" id="timer">00:00<span>.0</span></span>
+    </div>
+    <div id="meters" class="onlyLive">
+      <div class="meter"><span>Input</span><div class="ticks" id="meterIn"></div></div>
+      <div></div>
+      <div class="meter"><div class="ticks" id="meterJam"></div><span>Jam</span></div>
+    </div>
+    <div id="audition" class="onlyTakes">
+      <select id="history" aria-label="Saved takes"></select>
+      <div class="group"><button id="mix" class="selected">Mix</button><button id="part">Part only</button></div>
+      <button class="mini" id="preview" data-icon="play">Listen</button>
+      <button id="folder" title="Open takes folder" aria-label="Open takes folder" data-icon="folder"></button>
+    </div>
+  </div>
+  <div class="console">
+    <section class="sound">
+      <div class="caption styleBar">
+        <label for="style">Style</label>
+        <button id="undoStyle" data-icon="back" title="Previous style" aria-label="Previous style" hidden></button>
+        <div class="spacer"></div>
+        <button id="varyStyle" title="Keep this style and change the details">Vary</button>
+        <div class="group"><button id="shortStyle">Short</button><button id="richStyle">Detailed</button></div>
+      </div>
+      <div class="prompt well">
+        <i data-icon="spark"></i><textarea id="style" spellcheck="false" maxlength="400" rows="1" placeholder="Describe the sound…">Dark synthwave</textarea>
+        <button data-icon="dice" id="random" title="Roll a new style · Shift-click for a variation" aria-label="Random style"></button>
+        <button data-icon="down" data-open="presets" title="Style presets" aria-label="Style presets"></button>
+      </div>
+      <div class="caption rolesTitle">Accompaniment</div>
+      <div id="roles">
+        <button class="selected" data-role="bass" data-icon="bass">Bass</button>
+        <button class="selected" data-role="drums" data-icon="drums">Drums</button>
+        <button data-role="other" data-icon="keys">Other</button>
+      </div>
+    </section>
+    <section class="mixPanel onlyLive">
+      <div class="caption">Mix &amp; timing<button id="reset" data-icon="reset" title="Reset mix and timing">Reset</button></div>
+      <div id="knobs"></div>
+    </section>
+    <section class="takePanel onlyTakes">
+      <div class="caption">Take source</div>
+      <div id="sources" class="group">
+        <button data-source="mic" data-icon="mic">Mic</button>
+        <button data-source="wav" data-icon="folder">WAV</button>
+        <button data-source="demo" data-icon="keys" class="selected">Demo</button>
+        <button data-source="text" data-icon="text">Text</button>
+      </div>
+      <div class="caption rolesTitle" id="lengthTitle">Duration</div>
+      <div class="well" id="duration"><span id="durationNote">Demo chords · 8 s</span><select id="seconds" aria-label="Take length" hidden></select></div>
+    </section>
+  </div>
+  <div id="rack" hidden>
+    <div class="rackHead">
+      <div class="caption"><i data-icon="fx"></i> Post FX</div>
+      <div class="group onlyLive"><button id="fxJam" data-icon="live">Jam</button><button id="fxMic" data-icon="mic">Mic return</button></div>
+      <div class="spacer"></div>
+      <button id="fxClear" data-icon="reset">Reset</button>
+      <button class="mini" id="fxBack" data-icon="back">Back</button>
+    </div>
+    <div id="processors"></div>
+    <div class="rackNote"><span id="fxNote"></span><button class="mini onlyLive" id="monitorMic" data-icon="phones"><span>Mic monitor off</span></button></div>
+  </div>
+  <div class="transport">
+    <div class="group onlyLive" id="source"><button id="mic" data-icon="mic" class="selected">Mic</button><button id="loop" data-icon="repeat">Mic + loop</button></div>
+    <button id="wav" data-icon="folder"><span>Load loop</span></button>
+    <span id="sourceNote" class="onlyTakes"></span>
+    <button id="go" data-icon="play"><span>Start live</span><kbd>Space</kbd></button>
+  </div>
+  <footer>
+    <button id="inPort" data-icon="input" data-open="settings" title="Input routing"><span>Choose input</span><i data-icon="down"></i></button>
+    <i class="flow" data-icon="right"></i>
+    <button id="outPort" data-icon="speaker" data-open="settings" title="Output routing"><span>Choose output</span><i data-icon="down"></i></button>
+    <div class="spacer"></div>
+    <button id="processor" data-open="settings" data-icon="chip"><span>Local CUDA</span><i data-icon="down"></i></button>
+    <div class="rate" id="rate">— kHz</div>
+  </footer>
+  <aside id="toast" hidden></aside>
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalTitle"><strong id="modalTitle"></strong><button title="Close" aria-label="Close dialog" data-icon="x" id="dismiss"></button></div>
+      <div id="profile" hidden>
+        <img src="linkedin.png" alt="QR code for Sergio Peña Valjalo on LinkedIn">
+        <p>Scan to connect with Sergio Peña Valjalo on LinkedIn.</p>
+        <span>https://www.linkedin.com/in/sergio-pena-a8108684/</span>
+      </div>
+      <div id="settings" hidden>
+        <label>Input · left channel<select id="ins"></select></label>
+        <label>Output · stereo pair<select id="outs"></select></label>
+        <label>Live processor<select id="gpu"><option value="local">Local CUDA</option></select></label>
+        <p id="routeHint">Use headphones. Match the input and output sample rates. Monitor your dry signal on the interface.</p>
+        <p>Changes apply at the next start. Takes always render on the local GPU.</p>
+      </div>
+      <div id="models" hidden>
+        <div id="modelList"></div>
+        <button id="selectFile" data-icon="upload">Drop an MRT3 GGUF here or browse</button>
+        <div class="modelActions"><button id="openModels" class="mini" data-icon="folder">Models folder</button><button id="refresh" class="mini" data-icon="reset">Rescan</button></div>
+        <p>Self-contained audio.cpp MRT3 files only. Files opened from elsewhere stay in this session. Put them in Models to keep them in the list.</p>
+        <p id="invalid"></p>
+      </div>
+      <div id="presets" hidden>
+        <div class="styleFilter"><input id="findStyle" type="search" aria-label="Search styles" placeholder="Search styles or sounds…"><select id="styleBank" aria-label="Filter by genre"></select></div>
+        <div id="styleList"></div>
+      </div>
+    </div>
+  </div>
+  <div id="drop" hidden>Drop an MRT3 GGUF or a WAV</div>
+</main>
+<script src="icons.js"></script>
+<script src="controls.js"></script>
+<script src="scope.js"></script>
+<script src="library.js"></script>
+<script src="styles.js"></script>
+<script src="style-picker.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+Sidejam
+Copyright 2026 Sergio Peña Valjalo
+https://github.com/KanuToCL/sidejam
+
+Sidejam source is licensed under Apache-2.0. Third-party components retain
+their own licenses. The repository does not include model weights, a CUDA
+runtime, compiled engine binaries, or recordings from a microphone.
+
+audio.cpp — Copyright 2026 ShugoAI LLC
+https://github.com/0xShug0/audio.cpp/tree/f79bb2c67db7df83a09e56de37e550249d93c16b
+See licenses/audio.cpp.txt for the upstream license. Sidejam's pipe.patch
+modifies the Magenta RealTime 3 session implementation to provide an opt-in
+binary stream over standard input and output, with a readiness handshake.
+The build script fetches and patches this pinned source locally.
+
+Magenta RealTime 3 — Copyright 2026 Google LLC
+https://huggingface.co/google/magenta-realtime-3
+Model weights: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Read Google's terms: https://huggingface.co/google/magenta-realtime-3#terms-of-use
+GGUF packaging and Q8_0 quantization: audio-cpp community
+https://huggingface.co/audio-cpp/Magenta-RealTime-3-GGUF/tree/fb49737d6362de908cd4528406252ca534791cd1
+Sidejam downloads selected converted packages separately, without further
+modifying them. The Apache license on Sidejam does not cover the weights.
+
+Audio examples
+Chords.wav and Bass - 100 BPM.wav are synthesized examples. docs/demo-part.wav
+is generated with MRT3 Base Q8_0 and audio.cpp from Chords.wav (bass+drums,
+seed 42, prompt: warm jazz funk, syncopated electric bass and tight acoustic
+drums). docs/demo-mix.wav combines the input and generated part.
+
+Geist and Geist Mono — Copyright 2024 The Geist Project Authors
+https://github.com/vercel/geist-font
+SIL Open Font License 1.1. See ui/geist-LICENSE.txt and
+ui/geist-mono-LICENSE.txt.

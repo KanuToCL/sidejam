@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.wav binary
+*.png binary
+*.woff2 binary
+*.patch text eol=lf
+# Unified diffs require a literal space on empty context lines.
+*.patch whitespace=-blank-at-eol
+# Keep the upstream license verbatim, including its line endings.
+licenses/audio.cpp.txt -text whitespace=-blank-at-eof,cr-at-eol

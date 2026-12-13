@@ -1,0 +1,40 @@
+# User audio and renders (the two synthetic examples are intentional)
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+!/Chords.wav
+!/Bass - 100 BPM.wav
+/Takes/
+*.log
+
+# Weights, engines and build products
+/Models/
+/engine/
+/.build/
+*.gguf
+*.safetensors
+*.part
+*.dll
+*.obj
+*.lib
+*.pdb
+*.exp
+*.exe
+
+# Local Python, editors and private configuration
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.env*
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Synthetic Chords.wav + its fresh Sidejam demo render for the README
+!/docs/demo-mix.wav
+!/docs/demo-part.wav

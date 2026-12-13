@@ -1,0 +1,45 @@
+diff --git a/src/models/magenta_realtime_3/session.cpp b/src/models/magenta_realtime_3/session.cpp
+index 73b18a7..47e98d9 100644
+--- a/src/models/magenta_realtime_3/session.cpp
++++ b/src/models/magenta_realtime_3/session.cpp
+@@ -11,6 +11,13 @@
+ #include "engine/framework/runtime/spec_backed_model.h"
+ 
+ #include <algorithm>
++// Modified by the downstream Windows client: add opt-in live PCM over stdio.
++#include <cstdio>
++#include <cstdlib>
++#ifdef _WIN32
++#include <fcntl.h>
++#include <io.h>
++#endif
+ #include <array>
+ #include <chrono>
+ #include <cmath>
+@@ -106,6 +113,26 @@ public:
+         // The application feeds audio_input through process_audio_chunk; never retain or replay it here.
+         live_audio_ = prepared_audio_ || request.audio_input.has_value();
+         if (live_audio_) masked_frames_ = 0;
++        if (live_audio_ && std::getenv("LOCAL_MRT3_PIPE")) run_local_pipe();
++    }
++
++    // Private launcher protocol: mono f32 in, stereo f32 out, 40 ms per exchange.
++    void run_local_pipe() {
++#ifdef _WIN32
++        _setmode(_fileno(stdin), _O_BINARY);
++        _setmode(_fileno(stdout), _O_BINARY);
++#endif
++        std::vector<float> mono(kFrameSamples);
++        std::puts("MRT3_READY");
++        std::fflush(stdout);
++        while (std::fread(mono.data(), sizeof(float), mono.size(), stdin) == mono.size()) {
++            auto out = ingest(48000, 1, mono);
++            if (out.samples.empty()) out.samples.resize(2 * kFrameSamples);
++            if (out.samples.size() != 2 * kFrameSamples) throw std::runtime_error("Unexpected frame size");
++            if (std::fwrite(out.samples.data(), sizeof(float), out.samples.size(), stdout) != out.samples.size()) break;
++            std::fflush(stdout);
++        }
++        std::exit(0);
+     }
+ 
+     void set_stream_event_sink(runtime::StreamEventCallback sink) override { sink_ = std::move(sink); }

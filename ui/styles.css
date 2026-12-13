@@ -1,0 +1,20 @@
+.styleBar{gap:9px}
+.styleBar .group{padding:2px;border-radius:8px}
+.styleBar button{font:540 12px var(--sans);letter-spacing:0;color:var(--muted);height:22px;border-radius:6px;padding:0 10px}
+.styleBar .selected{color:var(--mint)}
+#undoStyle{padding:0 3px}
+#undoStyle svg{width:16px}
+#varyStyle{color:var(--jam);background:#bc98ff10;border:1px solid #bc98ff30;height:26px}
+.sound .prompt{height:74px;padding:0 12px;gap:10px}
+.sound .rolesTitle{margin:11px 0 7px}
+.sound #roles button{height:49px}
+#style{outline:none;font:510 19px/22px var(--sans);letter-spacing:-.3px;padding:0;flex:1;min-width:0;background:none;color:var(--text);border:none;resize:none;scrollbar-width:thin}
+#style.long{font-size:14px;line-height:19px;letter-spacing:0;font-weight:470}
+#style:disabled{opacity:.84}
+.styleFilter{display:flex;gap:10px;margin-bottom:16px}
+.styleFilter input,.styleFilter select{background:#12141a;border:1px solid var(--rim);border-radius:8px;padding:10px;margin:0;font-size:14px}
+.styleFilter input{flex:1}
+.styleFilter select{width:185px}
+#styleList{max-height:448px;overflow:auto;scrollbar-width:thin;scrollbar-color:#525666 #181b22;color:var(--muted)}
+#styleList button{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 14px;color:var(--text)}
+#styleList small{color:#b4bac8;font-size:13px;font-weight:420}
